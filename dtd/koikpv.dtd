@@ -1,0 +1,79 @@
+<!-- Dictionary root -->
+<!ELEMENT r (lics, e+)>
+<!ATTLIST r
+    id CDATA #REQUIRED
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Header with license, references, and source notes -->
+<!ELEMENT lics (lic, ref, sourcenote)>
+<!ATTLIST lics
+    xmlns:xhtml CDATA #REQUIRED
+    xml:space (default | preserve) #REQUIRED
+>
+
+<!-- License text -->
+<!ELEMENT lic (#PCDATA | a)*>
+<!ATTLIST lic
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Link text -->
+<!ELEMENT a (#PCDATA)>
+
+<!-- Reference -->
+<!ELEMENT ref (#PCDATA | a)*>
+
+<!-- Note about a dictionary source -->
+<!ELEMENT sourcenote (#PCDATA | a)*>
+
+<!-- Dictionary entry -->
+<!ELEMENT e (lg, mg+)>
+
+<!-- Lemma group -->
+<!ELEMENT lg (l, stg)>
+
+<!-- Lemma -->
+<!ELEMENT l (#PCDATA)>
+<!ATTLIST l
+    pos CDATA #REQUIRED
+    hid CDATA #IMPLIED
+>
+
+<!-- Stem group -->
+<!ELEMENT stg (st)>
+
+<!-- Stem -->
+<!ELEMENT st (#PCDATA)>
+
+<!-- Meaning group -->
+<!ELEMENT mg (tg, xg*)>
+
+<!-- Translation group -->
+<!ELEMENT tg (t+)>
+<!ATTLIST tg
+    xml:lang CDATA #REQUIRED
+    descr_trans CDATA #IMPLIED
+>
+
+<!-- Translation -->
+<!ELEMENT t (#PCDATA)>
+<!ATTLIST t
+    pos CDATA #IMPLIED
+    re CDATA #IMPLIED
+>
+
+<!-- Example group -->
+<!ELEMENT xg (x, src?, xt)>
+
+<!-- Example in the source language -->
+<!ELEMENT x (#PCDATA)>
+
+<!-- Example translation -->
+<!ELEMENT xt (#PCDATA)>
+<!ATTLIST xt
+    xml:lang CDATA #IMPLIED
+>
+
+<!-- Src -->
+<!ELEMENT src (#PCDATA)>
